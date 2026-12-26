@@ -214,6 +214,18 @@ def test_incompatible_adapter_keys_are_measured_not_assumed():
     assert verdict is Portability.UNMEASURED
 
 
+def test_qwen_image_21_adapter_is_portable_and_attributed():
+    verdict, reason = measure_portability(
+        "qwen-image-2.1",
+        [
+            "transformer.transformer_blocks.0.img_mlp.gate_layer.lora_A.weight",
+            "transformer.transformer_blocks.0.img_mlp.proj.lora_A.weight",
+        ],
+    )
+    assert verdict is Portability.PORTABLE
+    assert "gate_up" in reason and "Built with Qwen" in reason
+
+
 def _nested_zip(tmp_path, name="inner.zip"):
     inner = tmp_path / name
     with zipfile.ZipFile(inner, "w") as z:
