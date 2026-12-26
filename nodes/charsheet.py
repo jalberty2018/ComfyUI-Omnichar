@@ -20,6 +20,7 @@ ARCH_LABEL = {
     "minimax-h3": "MiniMax H3",
     "fal-ref": "fal reference",
     "z-image": "Z-Image Turbo",
+    "qwen-image-2.1": "Qwen-Image 2.1",
 }
 ROLE_LABEL = {"face": "Face", "body": "Body", "cloth": "Outfit"}
 

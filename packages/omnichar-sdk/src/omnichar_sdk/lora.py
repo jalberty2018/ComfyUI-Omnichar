@@ -51,6 +51,13 @@ _NAME_MATCHED: dict[str, tuple[Portability, str]] = {
         "Z-Image adapter keys match 210 of 238 module stems. The remaining 12 percent will not "
         "be applied, so the result is a near miss rather than a failure.",
     ),
+    # ComfyUI splits its fused img_mlp.gate_up into gate_layer (first rows) and proj (the rest).
+    "qwen-image-2.1": (
+        Portability.PORTABLE,
+        "Qwen-Image 2.1 adapter keys match the published checkpoint exactly (224 of 224 module "
+        "stems), with gate_layer and proj landing on the two halves of ComfyUI's fused gate_up. "
+        "Built with Qwen; the base model is under the Qwen Research License (non-commercial).",
+    ),
 }
 
 #: Exported so every caller strips the same set; three private copies had already drifted.
